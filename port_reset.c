@@ -2,7 +2,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <stdio.h>
 
-const unsigned int offTime = 10;
+const unsigned int offTime = 2;
 
 kern_return_t reset_port(io_service_t port) {
     io_connect_t connect;
@@ -10,7 +10,7 @@ kern_return_t reset_port(io_service_t port) {
     kern_return_t kr = IOServiceOpen(port, mach_task_self(), 0, &connect);
     
     if (kr != kIOReturnSuccess) {
-        fprintf(stderr, "Could not open UserClient. Check SIP/Entitlements. Error: %d\n", kr);
+        fprintf(stderr, "Could not open UserClient. Error: %d\n", kr);
         return kr;
     }
 
@@ -101,24 +101,23 @@ int main(int argc, char* argv[]) {
     int target = atoi(argv[1]);
 
     io_service_t port;
+    kern_return_t kr;
     int portStatus = find_port(target, &port);
     switch (portStatus) {
-        kern_return_t kr;
         case 0:
             kr = reset_port(port);
             IOObjectRelease(port);
-            if (kr == kIOReturnSuccess) {
-                return 0;
-            } else {
+            if (kr != kIOReturnSuccess) {
                 return 3;
             }
             break;
         case 1:
             fprintf(stderr, "Port number %d not found\n", target);
-            return 1;
+            break;
         case 2:
             fprintf(stderr, "Port number %d inactive\n", target);
-            return 2;
+            break;
 
     }
+    return portStatus;
 }
