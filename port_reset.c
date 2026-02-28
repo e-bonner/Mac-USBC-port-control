@@ -95,7 +95,7 @@ int find_port(int target, io_service_t *portPtr) {
  */
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        fprintf(stderr, "Usage: sudo %s <index 0-2>\n", argv[0]);
+        fprintf(stderr, "Usage: sudo %s <index 1-3>\n", argv[0]);
         return 1;
     }
     int target = atoi(argv[1]);
